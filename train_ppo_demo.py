@@ -1,16 +1,13 @@
-"""最小 PPO 训练演示（纯 numpy，无需 torch / gymnasium）。
+"""最小 PPO 训练演示（纯 NumPy，无需 PyTorch / Gymnasium）。
 
-目的：直观展示"强化学习训练闭环"——
-  模型一开始随机乱动，靠仿真给的奖励一点点修正，最终学会完成随机任务。
-  这正是策略侧 PPO 策略在仿真环境里要做的事。
-
-用法：
-  python train_ppo_demo.py            # 默认练 navigate（飞到随机目标点）
-  python train_ppo_demo.py gripper    # 练 gripper（张爪/闭爪并停稳）
-  python train_ppo_demo.py mixed      # 两个任务随机混着练
-
-说明：这里用两层小网络 + PPO，只为实现"可训练性"验证；
-  正式训练会换成更深网络 + 现成框架（stable-baselines3），原理相同。
+兼容两套环境体系：
+  1. 第 1 阶段质点原型（保留原用法）：
+       python train_ppo_demo.py [navigate|gripper|mixed]
+  2. B492-00 六自由度刚体四阶段课程环境（新增）：
+       python train_ppo_demo.py b492_stage1
+       python train_ppo_demo.py b492_stage2
+       python train_ppo_demo.py b492_stage3
+       python train_ppo_demo.py b492_stage4
 """
 
 import sys
@@ -20,6 +17,7 @@ from simple_drone_env import SimpleDroneEnv
 
 class Adam:
     """极简 Adam 优化器。"""
+
     def __init__(self, params, lr=3e-4, b1=0.9, b2=0.999, eps=1e-8):
         self.params, self.lr, self.b1, self.b2, self.eps = params, lr, b1, b2, eps
         self.m = [np.zeros_like(p) for p in params]
@@ -38,11 +36,14 @@ class Adam:
 
 class MLP:
     """两层 tanh 隐层 + 线性输出头，手写前向/反向传播。"""
+
     def __init__(self, in_dim, hidden, out_dim, seed=0):
         rng = np.random.default_rng(seed)
-        self.W = [rng.normal(0, np.sqrt(1 / in_dim), (in_dim, hidden)),
-                  rng.normal(0, np.sqrt(1 / hidden), (hidden, hidden)),
-                  rng.normal(0, np.sqrt(1 / hidden), (hidden, out_dim))]
+        self.W = [
+            rng.normal(0, np.sqrt(1 / in_dim), (in_dim, hidden)),
+            rng.normal(0, np.sqrt(1 / hidden), (hidden, hidden)),
+            rng.normal(0, np.sqrt(1 / hidden), (hidden, out_dim)),
+        ]
         self.b = [np.zeros(hidden), np.zeros(hidden), np.zeros(out_dim)]
 
     def params(self):
@@ -77,7 +78,7 @@ class MLP:
 class Policy:
     def __init__(self, obs_dim, act_dim=4, seed=0):
         self.net = MLP(obs_dim, 48, act_dim, seed=seed)
-        self.log_std = np.full(act_dim, -1.0)   # 初始探索噪声 sigma≈0.37
+        self.log_std = np.full(act_dim, -1.0)
 
     def params(self):
         return self.net.params() + [self.log_std]
@@ -156,14 +157,12 @@ def ppo_update(policy, value, opt_p, opt_v, data, epochs=4, mb=256, clip=0.2):
     for _ in range(epochs):
         np.random.shuffle(idx)
         for s in range(0, N, mb):
-            b = idx[s:s + mb]
+            b = idx[s : s + mb]
             ob, rw, lp_old, A, R = obs[b], raw[b], logp_old[b], adv[b], ret[b]
 
             mu, h, _ = policy.net.forward(ob)
             logp = -0.5 * np.sum(((rw - mu) / std) ** 2 + 2 * policy.log_std + np.log(2 * np.pi), axis=-1)
             ratio = np.exp(logp - lp_old)
-            surr = np.minimum(ratio * A, np.clip(ratio, 1 - clip, 1 + clip) * A)
-            pg_loss = -surr.mean()
 
             coeff = -(ratio * A) / len(b)
             dmu = coeff[:, None] * (rw - mu) / (std ** 2)
@@ -192,10 +191,27 @@ def eval_success(envs, policy):
     return succ / len(envs)
 
 
+def run_b492_stage_demo(stage_num: int) -> None:
+    from b492_sim.ppo_trainer import CurriculumPPOTrainer
+
+    trainer = CurriculumPPOTrainer(seed=0)
+    if stage_num >= 3:
+        mse = trainer.warmstart_from_heuristic(stage=stage_num, n_samples=1000, epochs=18)
+        print(f"[B492 Stage {stage_num}] 先验蒸馏热启动完成 (MSE={mse:.4f})，开始 GAE-PPO 在线微调")
+    records = trainer.train_stage(stage=stage_num, n_envs=8, rollout_steps=128, iterations=25, eval_episodes=20, eval_every=5)
+    print(f"任务：b492_stage{stage_num} | 6-DoF 刚体 + 电机滞后 + 域随机化")
+    print("轮次   平均回报    评估成功率   平均终点距离(m)")
+    for rec in records:
+        print(f"{rec.iteration:3d}   {rec.mean_episode_return:9.2f}   {rec.eval_success_rate * 100:6.1f}%      {rec.eval_mean_distance_m:.3f}")
+
+
 def main():
     task = sys.argv[1] if len(sys.argv) > 1 else "navigate"
+    if task in ("b492_stage1", "b492_stage2", "b492_stage3", "b492_stage4"):
+        run_b492_stage_demo(int(task[-1]))
+        return
     if task not in ("navigate", "gripper", "mixed"):
-        raise SystemExit("task 只能是 navigate / gripper / mixed")
+        raise SystemExit("task 只能是 navigate / gripper / mixed 或 b492_stage1..4")
 
     seed = 0
     rng = np.random.default_rng(seed)
@@ -212,10 +228,8 @@ def main():
     for it in range(ITERS):
         obs, raw, logp, rew, done, val = collect_rollout(envs, policy, value, rng, T)
         adv, ret = compute_gae(rew, done, val)
-        flat = (obs.reshape(-1, od), raw.reshape(-1, 4), logp.reshape(-1),
-                adv.reshape(-1), ret.reshape(-1))
+        flat = (obs.reshape(-1, od), raw.reshape(-1, 4), logp.reshape(-1), adv.reshape(-1), ret.reshape(-1))
         ppo_update(policy, value, opt_p, opt_v, flat)
-        # 探索噪声退火：前期多试错，后期收敛到精准控制
         policy.log_std = np.maximum(policy.log_std - 0.003, -1.6)
         if it % 10 == 0 or it == ITERS - 1:
             sr = eval_success(eval_envs, policy)

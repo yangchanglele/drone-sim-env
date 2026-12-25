@@ -1,0 +1,79 @@
+{
+  "evidence_tier": "SIMULATED",
+  "rounds_count": 6,
+  "success_count": 3,
+  "rounds": [
+    {
+      "roundId": 1,
+      "seed": 201,
+      "dt": 0.02,
+      "payload_mass_kg": 0.6912,
+      "total_frames": 360,
+      "success": false,
+      "contactFrame": 91,
+      "graspLockFrame": 140,
+      "liftStartFrame": 179,
+      "settleFrame": -1
+    },
+    {
+      "roundId": 2,
+      "seed": 202,
+      "dt": 0.02,
+      "payload_mass_kg": 0.8448,
+      "total_frames": 311,
+      "success": true,
+      "contactFrame": 49,
+      "graspLockFrame": 93,
+      "liftStartFrame": 121,
+      "settleFrame": 310
+    },
+    {
+      "roundId": 3,
+      "seed": 203,
+      "dt": 0.02,
+      "payload_mass_kg": 0.3839,
+      "total_frames": 335,
+      "success": true,
+      "contactFrame": 82,
+      "graspLockFrame": 122,
+      "liftStartFrame": 145,
+      "settleFrame": 334
+    },
+    {
+      "roundId": 4,
+      "seed": 204,
+      "dt": 0.02,
+      "payload_mass_kg": 0.3366,
+      "total_frames": 309,
+      "success": true,
+      "contactFrame": 65,
+      "graspLockFrame": 104,
+      "liftStartFrame": 123,
+      "settleFrame": 308
+    },
+    {
+      "roundId": 5,
+      "seed": 205,
+      "dt": 0.02,
+      "payload_mass_kg": 0.7254,
+      "total_frames": 360,
+      "success": false,
+      "contactFrame": 70,
+      "graspLockFrame": 109,
+      "liftStartFrame": 179,
+      "settleFrame": -1
+    },
+    {
+      "roundId": 6,
+      "seed": 206,
+      "dt": 0.02,
+      "payload_mass_kg": 0.9667,
+      "total_frames": 345,
+      "success": false,
+      "contactFrame": 231,
+      "graspLockFrame": 285,
+      "liftStartFrame": -1,
+      "settleFrame": -1
+    }
+  ]
+}

@@ -1,0 +1,1848 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.10">
+  <!--B492, derived from the local PX4 Gazebo X500. See sources/PX4-Gazebo-LICENSE.-->
+  <model name="kz_b492_t30">
+    <pose>0 0 0.079575402937829 0 0 0</pose>
+    <self_collide>false</self_collide>
+    <static>false</static>
+    <link name="base_link">
+      <gravity>true</gravity>
+      <velocity_decay />
+      <sensor name="air_pressure_sensor" type="air_pressure">
+        <frame_id>base_link</frame_id>
+        <always_on>1</always_on>
+        <update_rate>50</update_rate>
+        <air_pressure>
+          <pressure>
+            <noise type="gaussian">
+              <mean>0</mean>
+              <stddev>3</stddev>
+            </noise>
+          </pressure>
+        </air_pressure>
+      </sensor>
+      <sensor name="magnetometer_sensor" type="magnetometer">
+        <frame_id>base_link</frame_id>
+        <always_on>1</always_on>
+        <update_rate>100</update_rate>
+        <magnetometer>
+          <x>
+            <noise type="gaussian">
+              <stddev>3e-7</stddev>
+            </noise>
+          </x>
+          <y>
+            <noise type="gaussian">
+              <stddev>3e-7</stddev>
+            </noise>
+          </y>
+          <z>
+            <noise type="gaussian">
+              <stddev>3e-7</stddev>
+            </noise>
+          </z>
+        </magnetometer>
+      </sensor>
+      <sensor name="imu_sensor" type="imu">
+        <frame_id>base_link</frame_id>
+        <always_on>1</always_on>
+        <update_rate>250</update_rate>
+        <imu>
+          <angular_velocity>
+            <x>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.0008726646</stddev>
+              </noise>
+            </x>
+            <y>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.0008726646</stddev>
+              </noise>
+            </y>
+            <z>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.0008726646</stddev>
+              </noise>
+            </z>
+          </angular_velocity>
+          <linear_acceleration>
+            <x>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.00637</stddev>
+              </noise>
+            </x>
+            <y>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.00637</stddev>
+              </noise>
+            </y>
+            <z>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.00686</stddev>
+              </noise>
+            </z>
+          </linear_acceleration>
+        </imu>
+      </sensor>
+      <sensor name="navsat_sensor" type="navsat">
+        <frame_id>base_link</frame_id>
+        <always_on>1</always_on>
+        <update_rate>30</update_rate>
+      </sensor>
+      <visual name="fuselage_visual">
+        <pose>0 0 0.031234599128366 1.5707963267949 0 1.5707963267949</pose>
+        <geometry>
+          <mesh>
+            <uri>model://kz_b492_t30/meshes/fuselage.glb</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="shell_core">
+        <pose>0 0 0.039134599128366 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1468 0.1032 0.064</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="shell_sides">
+        <pose>0 0 0.039134599128366 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1155 0.1395 0.064</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="deck">
+        <pose>0 0 0.075934599128366 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.13 0.119 0.0122</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="deck_edge">
+        <pose>0 0 0.072834599128366 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.139 0.129 0.0054</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="belly">
+        <pose>0 0 0.0042345991283655 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.119 0.108 0.0156</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="battery_latch">
+        <pose>-0.0735 0 0.059734599128366 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.004 0.086 0.019</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="saddle_foot">
+        <pose>-0.00155 0 0.082694599128366 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.07435 0.0802 0.00308</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="saddle_rear">
+        <pose>-0.02725 0 0.10165459912837 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.00402 0.0527 0.03616</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="saddle_front">
+        <pose>0.0235 0 0.085724599128366 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.00442 0.0528 0.00459</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="base_rib_-1">
+        <pose>-0.00128 -0.02855 0.086274599128366 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.06015 0.00612 0.00546</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="aft_rib_-1">
+        <pose>-0.0284 -0.02855 0.10273459912837 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.00612 0.00612 0.03921</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="fore_rib_-1">
+        <pose>0.01904 -0.02855 0.088264599128366 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.01965 0.00612 0.00792</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="fastener_-1_0">
+        <pose>-0.02823 -0.03523 0.084034599128366 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.00388 0.00388 0.00164</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="fastener_-1_1">
+        <pose>0.02513 -0.03523 0.084034599128366 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.00388 0.00388 0.00164</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="base_rib_1">
+        <pose>-0.00128 0.02855 0.086274599128366 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.06015 0.00612 0.00546</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="aft_rib_1">
+        <pose>-0.0284 0.02855 0.10273459912837 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.00612 0.00612 0.03921</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="fore_rib_1">
+        <pose>0.01904 0.02855 0.088264599128366 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.01965 0.00612 0.00792</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="fastener_1_0">
+        <pose>-0.02823 0.03523 0.084034599128366 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.00388 0.00388 0.00164</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="fastener_1_1">
+        <pose>0.02513 0.03523 0.084034599128366 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.00388 0.00388 0.00164</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="scanner_cable_0">
+        <pose>-0.034184410095215 -0.015955945924197 0.14467126220557 0 1.5752771691034 -1.5707963267949</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00288</radius>
+            <length>0.0035119116322549237</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="scanner_cable_1">
+        <pose>-0.034184410095215 -0.019104412549351 0.14425572708355 0 1.7546129182283 -1.5707963267949</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00288</radius>
+            <length>0.0061408653810398955</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="scanner_cable_2">
+        <pose>-0.034184410095215 -0.023308245954941 0.14279599703892 0 2.0554037042103 -1.5707963267949</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00288</radius>
+            <length>0.006140865381039875</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="scanner_cable_3">
+        <pose>-0.034184410095215 -0.026890855371554 0.14015631204386 0 2.3561944901923 -1.5707963267949</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00288</radius>
+            <length>0.0061408653810399085</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="scanner_cable_4">
+        <pose>-0.034184410095215 -0.029530540366612 0.13657370262725 0 2.6569852761743 -1.5707963267949</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00288</radius>
+            <length>0.006140865381039912</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="scanner_cable_5">
+        <pose>-0.034184410095215 -0.030994464267624 0.13211892274433 0 2.9744866613776 -1.5707963267949</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00288</radius>
+            <length>0.006636533811677214</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="scanner_cable_6">
+        <pose>-0.034500568862044 -0.031409999389648 0.12561045388347 0 3.0635908890208 3.1415926535898</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00288</radius>
+            <length>0.009754677809943225</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="scanner_cable_7">
+        <pose>-0.036130355349311 -0.031409999389648 0.11785753304138 0 2.8011133003036 3.1415926535898</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00288</radius>
+            <length>0.009507471920219952</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="scanner_cable_8">
+        <pose>-0.039290547072838 -0.031409999389648 0.11077877922903 0 2.6404353913332 3.1415926535898</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00288</radius>
+            <length>0.00932695732197636</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="scanner_cable_9">
+        <pose>-0.043246721560112 -0.031409999389648 0.1033629419018 0 2.6608657869568 3.1415926535898</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00288</radius>
+            <length>0.010764143580399772</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="scanner_cable_10">
+        <pose>-0.046383972715709 -0.031409999389648 0.095610021059706 0 2.8712309562181 3.1415926535898</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00288</radius>
+            <length>0.009335376836906452</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="scanner_cable_11">
+        <pose>-0.04755580669356 -0.031409999694824 0.08676335076223 0 3.1135400271103 -3.1415905371547</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00288</radius>
+            <length>0.011921548533983382</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="line_keeper">
+        <pose>-0.04348 -0.03141 0.086494599128366 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.01698 0.00842 0.00602</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="grommet">
+        <pose>-0.0477 -0.03141 0.082394599128366 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00565</radius>
+            <length>0.00283</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="gimbal_bearing">
+        <pose>0 0 -0.0067654008716345 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.0546 0.0665 0.009</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="gimbal_head">
+        <pose>0 0 -0.016765400871634 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.04 0.057 0.0138</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="fork_R">
+        <pose>0 -0.026 -0.032765400871634 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.0224 0.0076 0.0334</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="fork_L">
+        <pose>0 0.026 -0.032765400871634 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.0224 0.0076 0.0334</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="gimbal_body">
+        <pose>0 0 -0.038265400871634 0 0.33161255787892 0</pose>
+        <geometry>
+          <box>
+            <size>0.032 0.0435 0.0323</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="gimbal_lens">
+        <pose>0.016641126930548 0 -0.04399540039008 0 1.9024088846738 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0132</radius>
+            <length>0.011199999999999998</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="gimbal_cable">
+        <pose>0.0123 0.0374 -0.0097654008716345 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.031 0.0215 0.0143</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="gimbal_loom">
+        <pose>-0.0173 0.0257 -0.027965400871634 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.0158 0.0085 0.0256</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="root_0">
+        <pose>0.067340036718375 -0.062557079702226 0.02998459903989 0 0 -0.80732446712137</pose>
+        <geometry>
+          <box>
+            <size>0.032 0.0356 0.0288</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="arm_0">
+        <pose>0.11825000494719 -0.11575000546873 0.02998459903989 0 0 -0.80732446712137</pose>
+        <geometry>
+          <box>
+            <size>0.14625912150572 0.023 0.0174</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="pod_0">
+        <pose>0.17400000989437 -0.17400000989437 0.04098459903989 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0172</radius>
+            <length>0.0326</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="plate_0">
+        <pose>0.17400000989437 -0.17400000989437 0.02363459903989 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0121</radius>
+            <length>0.0016</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="pin_0">
+        <pose>0.17474675178528 -0.17478023469448 0.018684598705173 0 0 -0.80732446712137</pose>
+        <geometry>
+          <box>
+            <size>0.019 0.0205 0.0157</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="rail_0_-1">
+        <pose>0.13047787542188 -0.13989388986974 0.010779223559418 0 -0.06 -0.80732446712137</pose>
+        <geometry>
+          <box>
+            <size>0.085 0.0032 0.0157</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="rail_0_1">
+        <pose>0.14183462921071 -0.1290245502679 0.010779223559418 0 -0.06 -0.80732446712137</pose>
+        <geometry>
+          <box>
+            <size>0.085 0.0032 0.0157</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="channel_0">
+        <pose>0.13653175185881 -0.13485155815084 0.018415529664005 0 -0.06 -0.80732446712137</pose>
+        <geometry>
+          <box>
+            <size>0.081 0.013 0.0017</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="clip_0_0_-1">
+        <pose>0.15739346838231 -0.1678573700319 0.019084598705173 0 0 -0.80732446712137</pose>
+        <geometry>
+          <box>
+            <size>0.0064 0.0037 0.007</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="clip_0_0_1">
+        <pose>0.16859128541328 -0.15714014586978 0.019084598705173 0 0 -0.80732446712137</pose>
+        <geometry>
+          <box>
+            <size>0.0064 0.0037 0.007</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="clip_0_1_-1">
+        <pose>0.10622736593092 -0.11439682420665 0.019084598705173 0 0 -0.80732446712137</pose>
+        <geometry>
+          <box>
+            <size>0.0064 0.0037 0.007</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="clip_0_1_1">
+        <pose>0.11742518296188 -0.10367960004454 0.019084598705173 0 0 -0.80732446712137</pose>
+        <geometry>
+          <box>
+            <size>0.0064 0.0037 0.007</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="root_1">
+        <pose>-0.067340036718375 0.062557079702226 0.02998459903989 0 0 2.3342681864684</pose>
+        <geometry>
+          <box>
+            <size>0.032 0.0356 0.0288</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="arm_1">
+        <pose>-0.11825000494719 0.11575000546873 0.02998459903989 0 0 2.3342681864684</pose>
+        <geometry>
+          <box>
+            <size>0.14625912150572 0.023 0.0174</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="pod_1">
+        <pose>-0.17400000989437 0.17400000989437 0.04098459903989 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0172</radius>
+            <length>0.0326</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="plate_1">
+        <pose>-0.17400000989437 0.17400000989437 0.02363459903989 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0121</radius>
+            <length>0.0016</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="pin_1">
+        <pose>-0.17474675178528 0.17478023469448 0.018684598705173 0 0 2.3342681864684</pose>
+        <geometry>
+          <box>
+            <size>0.019 0.0205 0.0157</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="rail_1_-1">
+        <pose>-0.13047787542188 0.13989388986974 0.010779223559418 0 -0.06 2.3342681864684</pose>
+        <geometry>
+          <box>
+            <size>0.085 0.0032 0.0157</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="rail_1_1">
+        <pose>-0.14183462921071 0.1290245502679 0.010779223559418 0 -0.06 2.3342681864684</pose>
+        <geometry>
+          <box>
+            <size>0.085 0.0032 0.0157</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="channel_1">
+        <pose>-0.13653175185881 0.13485155815084 0.018415529664005 0 -0.06 2.3342681864684</pose>
+        <geometry>
+          <box>
+            <size>0.081 0.013 0.0017</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="clip_1_0_-1">
+        <pose>-0.15739346838231 0.1678573700319 0.019084598705173 0 0 2.3342681864684</pose>
+        <geometry>
+          <box>
+            <size>0.0064 0.0037 0.007</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="clip_1_0_1">
+        <pose>-0.16859128541328 0.15714014586978 0.019084598705173 0 0 2.3342681864684</pose>
+        <geometry>
+          <box>
+            <size>0.0064 0.0037 0.007</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="clip_1_1_-1">
+        <pose>-0.10622736593092 0.11439682420665 0.019084598705173 0 0 2.3342681864684</pose>
+        <geometry>
+          <box>
+            <size>0.0064 0.0037 0.007</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="clip_1_1_1">
+        <pose>-0.11742518296188 0.10367960004454 0.019084598705173 0 0 2.3342681864684</pose>
+        <geometry>
+          <box>
+            <size>0.0064 0.0037 0.007</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="root_2">
+        <pose>0.067340036718375 0.062557079702226 0.02998459903989 0 0 0.80732446712137</pose>
+        <geometry>
+          <box>
+            <size>0.032 0.0356 0.0288</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="arm_2">
+        <pose>0.11825000494719 0.11575000546873 0.02998459903989 0 0 0.80732446712137</pose>
+        <geometry>
+          <box>
+            <size>0.14625912150572 0.023 0.0174</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="pod_2">
+        <pose>0.17400000989437 0.17400000989437 0.04098459903989 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0172</radius>
+            <length>0.0326</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="plate_2">
+        <pose>0.17400000989437 0.17400000989437 0.02363459903989 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0121</radius>
+            <length>0.0016</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="pin_2">
+        <pose>0.17474675178528 0.17478023469448 0.018684598705173 0 0 0.80732446712137</pose>
+        <geometry>
+          <box>
+            <size>0.019 0.0205 0.0157</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="rail_2_-1">
+        <pose>0.14183462921071 0.1290245502679 0.010779223559418 0 -0.06 0.80732446712137</pose>
+        <geometry>
+          <box>
+            <size>0.085 0.0032 0.0157</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="rail_2_1">
+        <pose>0.13047787542188 0.13989388986974 0.010779223559418 0 -0.06 0.80732446712137</pose>
+        <geometry>
+          <box>
+            <size>0.085 0.0032 0.0157</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="channel_2">
+        <pose>0.13653175185881 0.13485155815084 0.018415529664005 0 -0.06 0.80732446712137</pose>
+        <geometry>
+          <box>
+            <size>0.081 0.013 0.0017</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="clip_2_0_-1">
+        <pose>0.16859128541328 0.15714014586978 0.019084598705173 0 0 0.80732446712137</pose>
+        <geometry>
+          <box>
+            <size>0.0064 0.0037 0.007</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="clip_2_0_1">
+        <pose>0.15739346838231 0.1678573700319 0.019084598705173 0 0 0.80732446712137</pose>
+        <geometry>
+          <box>
+            <size>0.0064 0.0037 0.007</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="clip_2_1_-1">
+        <pose>0.11742518296188 0.10367960004454 0.019084598705173 0 0 0.80732446712137</pose>
+        <geometry>
+          <box>
+            <size>0.0064 0.0037 0.007</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="clip_2_1_1">
+        <pose>0.10622736593092 0.11439682420665 0.019084598705173 0 0 0.80732446712137</pose>
+        <geometry>
+          <box>
+            <size>0.0064 0.0037 0.007</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="root_3">
+        <pose>-0.067340036718375 -0.062557079702226 0.02998459903989 0 0 -2.3342681864684</pose>
+        <geometry>
+          <box>
+            <size>0.032 0.0356 0.0288</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="arm_3">
+        <pose>-0.11825000494719 -0.11575000546873 0.02998459903989 0 0 -2.3342681864684</pose>
+        <geometry>
+          <box>
+            <size>0.14625912150572 0.023 0.0174</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="pod_3">
+        <pose>-0.17400000989437 -0.17400000989437 0.04098459903989 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0172</radius>
+            <length>0.0326</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="plate_3">
+        <pose>-0.17400000989437 -0.17400000989437 0.02363459903989 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0121</radius>
+            <length>0.0016</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="pin_3">
+        <pose>-0.17474675178528 -0.17478023469448 0.018684598705173 0 0 -2.3342681864684</pose>
+        <geometry>
+          <box>
+            <size>0.019 0.0205 0.0157</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="rail_3_-1">
+        <pose>-0.14183462921071 -0.1290245502679 0.010779223559418 0 -0.06 -2.3342681864684</pose>
+        <geometry>
+          <box>
+            <size>0.085 0.0032 0.0157</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="rail_3_1">
+        <pose>-0.13047787542188 -0.13989388986974 0.010779223559418 0 -0.06 -2.3342681864684</pose>
+        <geometry>
+          <box>
+            <size>0.085 0.0032 0.0157</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="channel_3">
+        <pose>-0.13653175185881 -0.13485155815084 0.018415529664005 0 -0.06 -2.3342681864684</pose>
+        <geometry>
+          <box>
+            <size>0.081 0.013 0.0017</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="clip_3_0_-1">
+        <pose>-0.16859128541328 -0.15714014586978 0.019084598705173 0 0 -2.3342681864684</pose>
+        <geometry>
+          <box>
+            <size>0.0064 0.0037 0.007</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="clip_3_0_1">
+        <pose>-0.15739346838231 -0.1678573700319 0.019084598705173 0 0 -2.3342681864684</pose>
+        <geometry>
+          <box>
+            <size>0.0064 0.0037 0.007</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="clip_3_1_-1">
+        <pose>-0.11742518296188 -0.10367960004454 0.019084598705173 0 0 -2.3342681864684</pose>
+        <geometry>
+          <box>
+            <size>0.0064 0.0037 0.007</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="clip_3_1_1">
+        <pose>-0.10622736593092 -0.11439682420665 0.019084598705173 0 0 -2.3342681864684</pose>
+        <geometry>
+          <box>
+            <size>0.0064 0.0037 0.007</size>
+          </box>
+        </geometry>
+      </collision>
+      <inertial>
+        <mass>1.967999999999999</mass>
+        <pose>0.0015609756097561 0 0.011556274869672 0 0 0</pose>
+        <inertia>
+          <ixx>0.02736915050168654</ixx>
+          <ixy>2.710505431213761e-20</ixy>
+          <ixz>-0.0006477849768295302</ixz>
+          <iyy>0.02814396002342856</iyy>
+          <iyz>0.0</iyz>
+          <izz>0.039471785786098765</izz>
+        </inertia>
+      </inertial>
+    </link>
+    <link name="rotor_0">
+      <gravity>true</gravity>
+      <self_collide>false</self_collide>
+      <velocity_decay />
+      <pose>0.174 -0.174 0.06 0 0 0</pose>
+      <inertial>
+        <mass>0.016076923076923075</mass>
+        <inertia>
+          <ixx>3.8464910483993325e-07</ixx>
+          <iyy>2.6115851691700804e-05</iyy>
+          <izz>2.649858234714004e-05</izz>
+        </inertia>
+      </inertial>
+      <visual name="rotor_0_visual">
+        <pose>0 0 0 1.5707963267949 0 1.5707963267949</pose>
+        <geometry>
+          <mesh>
+            <uri>model://kz_b492_t30/meshes/rotor_0.glb</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="blade_sweep_0">
+        <pose>0 0 0.0012 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0988</radius>
+            <length>0.0086</length>
+          </cylinder>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="rotor_0_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_0</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="rotor_1">
+      <gravity>true</gravity>
+      <self_collide>false</self_collide>
+      <velocity_decay />
+      <pose>-0.174 0.174 0.06 0 0 0</pose>
+      <inertial>
+        <mass>0.016076923076923075</mass>
+        <inertia>
+          <ixx>3.8464910483993325e-07</ixx>
+          <iyy>2.6115851691700804e-05</iyy>
+          <izz>2.649858234714004e-05</izz>
+        </inertia>
+      </inertial>
+      <visual name="rotor_1_visual">
+        <pose>0 0 0 1.5707963267949 0 1.5707963267949</pose>
+        <geometry>
+          <mesh>
+            <uri>model://kz_b492_t30/meshes/rotor_1.glb</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="blade_sweep_1">
+        <pose>0 0 0.0012 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0988</radius>
+            <length>0.0086</length>
+          </cylinder>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="rotor_1_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_1</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="rotor_2">
+      <gravity>true</gravity>
+      <self_collide>false</self_collide>
+      <velocity_decay />
+      <pose>0.174 0.174 0.06 0 0 0</pose>
+      <inertial>
+        <mass>0.016076923076923075</mass>
+        <inertia>
+          <ixx>3.8464910483993325e-07</ixx>
+          <iyy>2.6115851691700804e-05</iyy>
+          <izz>2.649858234714004e-05</izz>
+        </inertia>
+      </inertial>
+      <visual name="rotor_2_visual">
+        <pose>0 0 0 1.5707963267949 0 1.5707963267949</pose>
+        <geometry>
+          <mesh>
+            <uri>model://kz_b492_t30/meshes/rotor_2.glb</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="blade_sweep_2">
+        <pose>0 0 0.0012 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0988</radius>
+            <length>0.0086</length>
+          </cylinder>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="rotor_2_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="rotor_3">
+      <gravity>true</gravity>
+      <self_collide>false</self_collide>
+      <velocity_decay />
+      <pose>-0.174 -0.174 0.06 0 0 0</pose>
+      <inertial>
+        <mass>0.016076923076923075</mass>
+        <inertia>
+          <ixx>3.8464910483993325e-07</ixx>
+          <iyy>2.6115851691700804e-05</iyy>
+          <izz>2.649858234714004e-05</izz>
+        </inertia>
+      </inertial>
+      <visual name="rotor_3_visual">
+        <pose>0 0 0 1.5707963267949 0 1.5707963267949</pose>
+        <geometry>
+          <mesh>
+            <uri>model://kz_b492_t30/meshes/rotor_3.glb</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="blade_sweep_3">
+        <pose>0 0 0.0012 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0988</radius>
+            <length>0.0086</length>
+          </cylinder>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="rotor_3_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_3</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="mid360_mount">
+      <pose relative_to="base_link">0 0 0.10848460294306 0 0.5235987755983 0</pose>
+      <inertial>
+        <pose>0 0 0.030 0 0 0</pose>
+        <mass>0.265</mass>
+        <inertia>
+          <ixx>0.000173</ixx>
+          <iyy>0.000173</iyy>
+          <izz>0.000187</izz>
+        </inertia>
+      </inertial>
+      <sensor name="livox" type="gpu_lidar">
+        <update_rate>50.0</update_rate>
+        <always_on>true</always_on>
+        <visualize>false</visualize>
+        <topic>livox/dense_scan</topic>
+        <frame_id>livox_frame</frame_id>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>901</samples>
+              <min_angle>-3.141592653589793</min_angle>
+              <max_angle>3.141592653589793</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>150</samples>
+              <min_angle>-0.1291543646475804</min_angle>
+              <max_angle>0.9145525280450286</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.1</min>
+            <max>70.0</max>
+            <resolution>0.001</resolution>
+          </range>
+        </lidar>
+        <plugin filename="livox_gz_sim" name="livox_gz_sim::LivoxLidar">
+          <pattern>mid360.csv</pattern>
+          <samples>20000</samples>
+          <slices>5</slices>
+          <line_count>4</line_count>
+          <topic>/livox/lidar_custom</topic>
+          <frame_id>livox_frame</frame_id>
+          <xfer_format>1</xfer_format>
+          <range_noise>0.02</range_noise>
+          <range_noise_near>0.03</range_noise_near>
+          <near_dist>0.2</near_dist>
+          <far_dist>10</far_dist>
+          <false_alarm_rate>0.0001</false_alarm_rate>
+          <angular_noise>0.15</angular_noise>
+          <downsample>1</downsample>
+          <default_reflectivity>100</default_reflectivity>
+          <range_10>40</range_10>
+          <range_80>70</range_80>
+        </plugin>
+        <pose>0 0 0.047 0 0 0</pose>
+      </sensor>
+      <sensor name="livox_imu" type="imu">
+        <update_rate>200</update_rate>
+        <always_on>true</always_on>
+        <topic>livox/imu_raw</topic>
+        <imu>
+          <angular_velocity>
+            <x>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>7.9e-4</stddev>
+              </noise>
+            </x>
+            <y>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>7.9e-4</stddev>
+              </noise>
+            </y>
+            <z>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>7.9e-4</stddev>
+              </noise>
+            </z>
+          </angular_velocity>
+          <linear_acceleration>
+            <x>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>9.8e-3</stddev>
+              </noise>
+            </x>
+            <y>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>9.8e-3</stddev>
+              </noise>
+            </y>
+            <z>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>9.8e-3</stddev>
+              </noise>
+            </z>
+          </linear_acceleration>
+        </imu>
+        <plugin filename="livox_gz_sim" name="livox_gz_sim::LivoxImu">
+          <topic>livox/imu</topic>
+          <frame_id>livox_frame</frame_id>
+        </plugin>
+        <pose>0.011 0.02329 0.00288 0 0 0</pose>
+      </sensor>
+      <collision name="saddle_rail">
+        <pose>0.0212 0 -0.00544 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.0098 0.053 0.0036</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="slope_-1">
+        <pose>-0.0015 -0.02855 -0.0064 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.068 0.0062 0.0058</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="slope_1">
+        <pose>-0.0015 0.02855 -0.0064 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.068 0.0062 0.0058</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="lidar_base">
+        <pose>0 0 -0.00184 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.0742 0.0742 0.0041</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="scanner_case">
+        <pose>0 0 0.0153 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.065 0.065 0.0306</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="scanner_bezel">
+        <pose>0 0 0.0348 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0258</radius>
+            <length>0.0096</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="scanner_dome">
+        <pose>0 0 0.0393 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.0221</radius>
+          </sphere>
+        </geometry>
+      </collision>
+      <collision name="rear_plug">
+        <pose>-0.043 -0.0026 0.0143 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.0222 0.0288 0.0176</size>
+          </box>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="mid360_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>mid360_mount</child>
+    </joint>
+    <link name="front_camera">
+      <pose relative_to="base_link">0.0776 0 0.031234599128366 0 0 0</pose>
+      <inertial>
+        <mass>0.03</mass>
+        <inertia>
+          <ixx>0.00001</ixx>
+          <iyy>0.00001</iyy>
+          <izz>0.00001</izz>
+        </inertia>
+      </inertial>
+      <sensor name="front_rgb" type="camera">
+        <always_on>true</always_on>
+        <update_rate>10</update_rate>
+        <topic>/front/image_raw</topic>
+        <camera>
+          <horizontal_fov>1.3962634016</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>480</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.04</near>
+            <far>40</far>
+          </clip>
+          <visibility_mask>1073741823</visibility_mask>
+        </camera>
+      </sensor>
+      <collision name="front_optics">
+        <pose>-0.0038 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.008 0.089 0.026</size>
+          </box>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="front_camera_mount" type="fixed">
+      <parent>base_link</parent>
+      <child>front_camera</child>
+    </joint>
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <jointName>rotor_0_joint</jointName>
+      <linkName>rotor_0</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown>
+      <maxRotVelocity>1000.0</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant>
+      <momentConstant>0.016</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <actuator_number>0</actuator_number>
+      <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <jointName>rotor_1_joint</jointName>
+      <linkName>rotor_1</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown>
+      <maxRotVelocity>1000.0</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant>
+      <momentConstant>0.016</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <actuator_number>1</actuator_number>
+      <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <jointName>rotor_2_joint</jointName>
+      <linkName>rotor_2</linkName>
+      <turningDirection>cw</turningDirection>
+      <timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown>
+      <maxRotVelocity>1000.0</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant>
+      <momentConstant>0.016</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <actuator_number>2</actuator_number>
+      <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <jointName>rotor_3_joint</jointName>
+      <linkName>rotor_3</linkName>
+      <turningDirection>cw</turningDirection>
+      <timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown>
+      <maxRotVelocity>1000.0</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant>
+      <momentConstant>0.016</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <actuator_number>3</actuator_number>
+      <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <link name="leg_0">
+      <pose>0.17474675178528 -0.17478023469448 0.015584598705173 0 0 -0.80732446712137</pose>
+      <visual name="leg_0_visual">
+        <pose>0 0 0 1.5707963267949 0 2.3781207939163</pose>
+        <geometry>
+          <mesh>
+            <uri>model://kz_b492_t30/meshes/leg_0.glb</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="strut_0">
+        <pose>0.01341 0 -0.041985 0 2.8314644486009 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0049</radius>
+            <length>0.094960124789303</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="sleeve_0">
+        <pose>0.027585 0 -0.085455 0 2.834546921571 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00542</radius>
+            <length>0.011613139110507544</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.85</mu>
+              <mu2>0.85</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <min_depth>5e-05</min_depth>
+              <max_vel>0.08</max_vel>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+      <collision name="foot_rim_0">
+        <pose>0.02933 0 -0.09132 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00544</radius>
+            <length>0.00382</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.85</mu>
+              <mu2>0.85</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <min_depth>5e-05</min_depth>
+              <max_vel>0.08</max_vel>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+      <collision name="foot_0">
+        <pose>0.0284 0 -0.088240001643002 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.00542</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.85</mu>
+              <mu2>0.85</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <min_depth>5e-05</min_depth>
+              <max_vel>0.08</max_vel>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+      <inertial>
+        <mass>0.008</mass>
+        <pose>0.0142 0 -0.044120000821501 0 0 0</pose>
+        <inertia>
+          <ixx>5.243392609178783e-06</ixx>
+          <ixy>0.0</ixy>
+          <ixz>1.656672839741167e-06</ixz>
+          <iyy>5.776591926638003e-06</iyy>
+          <iyz>0.0</iyz>
+          <izz>6.292393174592198e-07</izz>
+        </inertia>
+      </inertial>
+      <sensor name="touch_0" type="contact">
+        <always_on>true</always_on>
+        <update_rate>100</update_rate>
+        <topic>/model/kz_b492_t30/gear/0/contact</topic>
+        <contact>
+          <collision>foot_0</collision>
+        </contact>
+      </sensor>
+    </link>
+    <joint name="leg_0_hinge" type="revolute">
+      <parent>base_link</parent>
+      <child>leg_0</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-0.002</lower>
+          <upper>1.818887751326097</upper>
+          <velocity>2.4</velocity>
+          <effort>1.5</effort>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>leg_0_hinge</joint_name>
+      <sub_topic>gear/target_rad</sub_topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <initial_position>0.0</initial_position>
+      <cmd_max>2.2</cmd_max>
+      <cmd_min>-2.2</cmd_min>
+    </plugin>
+    <link name="leg_1">
+      <pose>-0.17474675178528 0.17478023469448 0.015584598705173 0 0 2.3342681864684</pose>
+      <visual name="leg_1_visual">
+        <pose>0 0 0 1.5707963267949 0 -0.76347185967352</pose>
+        <geometry>
+          <mesh>
+            <uri>model://kz_b492_t30/meshes/leg_1.glb</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="strut_1">
+        <pose>0.01341 0 -0.041985 0 2.8314644486009 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0049</radius>
+            <length>0.094960124789303</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="sleeve_1">
+        <pose>0.027585 0 -0.085455 0 2.834546921571 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00542</radius>
+            <length>0.011613139110507544</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.85</mu>
+              <mu2>0.85</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <min_depth>5e-05</min_depth>
+              <max_vel>0.08</max_vel>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+      <collision name="foot_rim_1">
+        <pose>0.02933 0 -0.09132 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00544</radius>
+            <length>0.00382</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.85</mu>
+              <mu2>0.85</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <min_depth>5e-05</min_depth>
+              <max_vel>0.08</max_vel>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+      <collision name="foot_1">
+        <pose>0.0284 0 -0.088240001643002 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.00542</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.85</mu>
+              <mu2>0.85</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <min_depth>5e-05</min_depth>
+              <max_vel>0.08</max_vel>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+      <inertial>
+        <mass>0.008</mass>
+        <pose>0.0142 0 -0.044120000821501 0 0 0</pose>
+        <inertia>
+          <ixx>5.243392609178783e-06</ixx>
+          <ixy>0.0</ixy>
+          <ixz>1.656672839741167e-06</ixz>
+          <iyy>5.776591926638003e-06</iyy>
+          <iyz>0.0</iyz>
+          <izz>6.292393174592198e-07</izz>
+        </inertia>
+      </inertial>
+      <sensor name="touch_1" type="contact">
+        <always_on>true</always_on>
+        <update_rate>100</update_rate>
+        <topic>/model/kz_b492_t30/gear/1/contact</topic>
+        <contact>
+          <collision>foot_1</collision>
+        </contact>
+      </sensor>
+    </link>
+    <joint name="leg_1_hinge" type="revolute">
+      <parent>base_link</parent>
+      <child>leg_1</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-0.002</lower>
+          <upper>1.818887751326097</upper>
+          <velocity>2.4</velocity>
+          <effort>1.5</effort>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>leg_1_hinge</joint_name>
+      <sub_topic>gear/target_rad</sub_topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <initial_position>0.0</initial_position>
+      <cmd_max>2.2</cmd_max>
+      <cmd_min>-2.2</cmd_min>
+    </plugin>
+    <link name="leg_2">
+      <pose>0.17474675178528 0.17478023469448 0.015584598705173 0 0 0.80732446712137</pose>
+      <visual name="leg_2_visual">
+        <pose>0 0 0 1.5707963267949 0 0.76347185967352</pose>
+        <geometry>
+          <mesh>
+            <uri>model://kz_b492_t30/meshes/leg_2.glb</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="strut_2">
+        <pose>0.01341 0 -0.041985 0 2.8314644486009 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0049</radius>
+            <length>0.094960124789303</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="sleeve_2">
+        <pose>0.027585 0 -0.085455 0 2.834546921571 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00542</radius>
+            <length>0.011613139110507544</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.85</mu>
+              <mu2>0.85</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <min_depth>5e-05</min_depth>
+              <max_vel>0.08</max_vel>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+      <collision name="foot_rim_2">
+        <pose>0.02933 0 -0.09132 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00544</radius>
+            <length>0.00382</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.85</mu>
+              <mu2>0.85</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <min_depth>5e-05</min_depth>
+              <max_vel>0.08</max_vel>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+      <collision name="foot_2">
+        <pose>0.0284 0 -0.088240001643002 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.00542</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.85</mu>
+              <mu2>0.85</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <min_depth>5e-05</min_depth>
+              <max_vel>0.08</max_vel>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+      <inertial>
+        <mass>0.008</mass>
+        <pose>0.0142 0 -0.044120000821501 0 0 0</pose>
+        <inertia>
+          <ixx>5.243392609178783e-06</ixx>
+          <ixy>0.0</ixy>
+          <ixz>1.656672839741167e-06</ixz>
+          <iyy>5.776591926638003e-06</iyy>
+          <iyz>0.0</iyz>
+          <izz>6.292393174592198e-07</izz>
+        </inertia>
+      </inertial>
+      <sensor name="touch_2" type="contact">
+        <always_on>true</always_on>
+        <update_rate>100</update_rate>
+        <topic>/model/kz_b492_t30/gear/2/contact</topic>
+        <contact>
+          <collision>foot_2</collision>
+        </contact>
+      </sensor>
+    </link>
+    <joint name="leg_2_hinge" type="revolute">
+      <parent>base_link</parent>
+      <child>leg_2</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-0.002</lower>
+          <upper>1.818887751326097</upper>
+          <velocity>2.4</velocity>
+          <effort>1.5</effort>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>leg_2_hinge</joint_name>
+      <sub_topic>gear/target_rad</sub_topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <initial_position>0.0</initial_position>
+      <cmd_max>2.2</cmd_max>
+      <cmd_min>-2.2</cmd_min>
+    </plugin>
+    <link name="leg_3">
+      <pose>-0.17474675178528 -0.17478023469448 0.015584598705173 0 0 -2.3342681864684</pose>
+      <visual name="leg_3_visual">
+        <pose>0 0 0 1.5707963267949 0 3.9050645132633</pose>
+        <geometry>
+          <mesh>
+            <uri>model://kz_b492_t30/meshes/leg_3.glb</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="strut_3">
+        <pose>0.01341 0 -0.041985 0 2.8314644486009 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0049</radius>
+            <length>0.094960124789303</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="sleeve_3">
+        <pose>0.027585 0 -0.085455 0 2.834546921571 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00542</radius>
+            <length>0.011613139110507544</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.85</mu>
+              <mu2>0.85</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <min_depth>5e-05</min_depth>
+              <max_vel>0.08</max_vel>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+      <collision name="foot_rim_3">
+        <pose>0.02933 0 -0.09132 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00544</radius>
+            <length>0.00382</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.85</mu>
+              <mu2>0.85</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <min_depth>5e-05</min_depth>
+              <max_vel>0.08</max_vel>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+      <collision name="foot_3">
+        <pose>0.0284 0 -0.088240001643002 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.00542</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.85</mu>
+              <mu2>0.85</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <min_depth>5e-05</min_depth>
+              <max_vel>0.08</max_vel>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+      <inertial>
+        <mass>0.008</mass>
+        <pose>0.0142 0 -0.044120000821501 0 0 0</pose>
+        <inertia>
+          <ixx>5.243392609178783e-06</ixx>
+          <ixy>0.0</ixy>
+          <ixz>1.656672839741167e-06</ixz>
+          <iyy>5.776591926638003e-06</iyy>
+          <iyz>0.0</iyz>
+          <izz>6.292393174592198e-07</izz>
+        </inertia>
+      </inertial>
+      <sensor name="touch_3" type="contact">
+        <always_on>true</always_on>
+        <update_rate>100</update_rate>
+        <topic>/model/kz_b492_t30/gear/3/contact</topic>
+        <contact>
+          <collision>foot_3</collision>
+        </contact>
+      </sensor>
+    </link>
+    <joint name="leg_3_hinge" type="revolute">
+      <parent>base_link</parent>
+      <child>leg_3</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-0.002</lower>
+          <upper>1.818887751326097</upper>
+          <velocity>2.4</velocity>
+          <effort>1.5</effort>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>leg_3_hinge</joint_name>
+      <sub_topic>gear/target_rad</sub_topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <initial_position>0.0</initial_position>
+      <cmd_max>2.2</cmd_max>
+      <cmd_min>-2.2</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher" />
+  </model>
+</sdf>

@@ -1,0 +1,17 @@
+stage,stage_name,method,eval_episodes,successes,success_rate,mean_return,mean_final_distance_m
+1,stage1_nav_grip,random_policy,30,0,0.0,-1.8909,1.1324
+1,stage1_nav_grip,scratch_ppo,30,0,0.0,1.2337,0.7865
+1,stage1_nav_grip,curriculum_ppo,30,26,0.8667,15.3487,0.128
+1,stage1_nav_grip,cascade_heuristic,30,30,1.0,17.081,0.1118
+2,stage2_hover,random_policy,30,0,0.0,-9.9109,0.9867
+2,stage2_hover,scratch_ppo,30,0,0.0,-5.1535,0.7659
+2,stage2_hover,curriculum_ppo,30,21,0.7,13.3897,0.0895
+2,stage2_hover,cascade_heuristic,30,30,1.0,18.9093,0.0621
+3,stage3_approach,random_policy,30,0,0.0,-6.4823,1.4901
+3,stage3_approach,scratch_ppo,30,0,0.0,-4.8158,0.7847
+3,stage3_approach,curriculum_ppo,30,21,0.7,16.7262,0.103
+3,stage3_approach,cascade_heuristic,30,28,0.9333,19.7124,0.08
+4,stage4_grasp_lift,random_policy,30,0,0.0,-8.7651,1.4791
+4,stage4_grasp_lift,scratch_ppo,30,0,0.0,-8.9769,0.9381
+4,stage4_grasp_lift,curriculum_ppo,30,17,0.5667,51.5035,0.3566
+4,stage4_grasp_lift,cascade_heuristic,30,21,0.7,57.7404,0.2305

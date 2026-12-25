@@ -1,0 +1,14 @@
+# Python build & cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Synced large binary meshes & scan tables (use scripts/sync_b492_assets.py)
+models/kz_b492_t30/meshes/*.glb
+assets/b492/scan_patterns/*.csv
+
+# Local runtime work logs
+work/

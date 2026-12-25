@@ -1,0 +1,8 @@
+{
+  "evidence_tier": "SIMULATED",
+  "cloud": 996,
+  "imu": 3984,
+  "points": 408,
+  "valid": 337,
+  "frame": "livox_frame"
+}

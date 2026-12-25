@@ -1,0 +1,43 @@
+{
+  "evidence_tier": "SIMULATED",
+  "eval_seed_range": "1000..1999 (unseen during training)",
+  "eval_episodes_per_stage": 30,
+  "stages": {
+    "stage1_nav_grip": {
+      "stage": 1,
+      "eval_episodes": 30,
+      "random_success_rate": 0.0,
+      "scratch_ppo_success_rate": 0.0,
+      "curriculum_ppo_success_rate": 0.8667,
+      "heuristic_success_rate": 1.0,
+      "curriculum_mean_distance_m": 0.128
+    },
+    "stage2_hover": {
+      "stage": 2,
+      "eval_episodes": 30,
+      "random_success_rate": 0.0,
+      "scratch_ppo_success_rate": 0.0,
+      "curriculum_ppo_success_rate": 0.7,
+      "heuristic_success_rate": 1.0,
+      "curriculum_mean_distance_m": 0.0895
+    },
+    "stage3_approach": {
+      "stage": 3,
+      "eval_episodes": 30,
+      "random_success_rate": 0.0,
+      "scratch_ppo_success_rate": 0.0,
+      "curriculum_ppo_success_rate": 0.7,
+      "heuristic_success_rate": 0.9333,
+      "curriculum_mean_distance_m": 0.103
+    },
+    "stage4_grasp_lift": {
+      "stage": 4,
+      "eval_episodes": 30,
+      "random_success_rate": 0.0,
+      "scratch_ppo_success_rate": 0.0,
+      "curriculum_ppo_success_rate": 0.5667,
+      "heuristic_success_rate": 0.7,
+      "curriculum_mean_distance_m": 0.3566
+    }
+  }
+}

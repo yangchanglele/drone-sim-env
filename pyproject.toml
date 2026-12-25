@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=65.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "b492-drone-sim-env"
+version = "2.0.0"
+description = "B492-00 6-DoF rigid-body UAV & 4-stage curriculum RL environment with ROS 2 / Gazebo Sim / QwenSimEnv adapters"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT AND BSD-3-Clause" }
+dependencies = [
+    "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+vision = ["pillow>=10.0.0", "opencv-python>=4.8.0"]
+dev = ["pytest>=7.4.0", "matplotlib>=3.7.0"]
+
+[tool.setuptools.packages.find]
+include = ["b492_sim*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
